@@ -278,7 +278,7 @@ export default function SettingsPage() {
           >
             Версія
           </span>
-          <span className={styles.version}>2.6.0</span>
+          <span className={styles.version}>2.6.1</span>
         </div>
       </div>
 

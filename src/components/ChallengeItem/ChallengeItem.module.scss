@@ -78,6 +78,21 @@
 
 .name {
   flex: 1;
+  // <button> заради клавіатури/скрінрідера — скидаємо нативні стилі
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
   font-size: 16px;
   font-weight: 500;
   color: $color-text;
@@ -86,6 +101,7 @@
 }
 
 .circle {
+  position: relative;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -96,6 +112,15 @@
   justify-content: center;
   cursor: pointer;
   transition: background 0.25s ease;
+
+  // невидиме розширення тап-зони до 60×60; картка (overflow: hidden) обрізає його
+  // до своєї висоти ~58px, а зліва зона трохи заходить на кінець назви — це навмисно
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -16px;
+    border-radius: 50%;
+  }
 }
 
 .check {

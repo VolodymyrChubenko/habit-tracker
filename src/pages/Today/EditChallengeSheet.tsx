@@ -64,7 +64,6 @@ export const EditChallengeSheet = ({ challenge, onClose }: Props) => {
           autoCorrect="off"
           autoCapitalize="sentences"
           spellCheck={false}
-          autoFocus
         />
       </div>
 

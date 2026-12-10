@@ -72,6 +72,30 @@ it('calls onEdit when card is clicked', async () => {
   expect(onEdit).toHaveBeenCalledOnce();
 });
 
+it('opens edit from the keyboard via the name button', async () => {
+  const onEdit = vi.fn();
+  render(<ChallengeItem challenge={challenge} done={false} onToggle={vi.fn()} onEdit={onEdit} />);
+  screen.getByRole('button', { name: 'Медитація' }).focus();
+  await userEvent.keyboard('{Enter}');
+  expect(onEdit).toHaveBeenCalledOnce();
+});
+
+it('vibrates on complete but not on uncomplete', () => {
+  vi.useFakeTimers();
+  const vibrate = vi.fn();
+  Object.defineProperty(navigator, 'vibrate', { value: vibrate, configurable: true });
+  const { unmount } = render(
+    <ChallengeItem challenge={challenge} done={false} onToggle={vi.fn()} onEdit={vi.fn()} />,
+  );
+  fireEvent.click(screen.getByRole('button', { name: /виконати/i }));
+  expect(vibrate).toHaveBeenCalledOnce();
+  unmount();
+  render(<ChallengeItem challenge={challenge} done={true} onToggle={vi.fn()} onEdit={vi.fn()} />);
+  fireEvent.click(screen.getByRole('button', { name: /скасувати виконання/i }));
+  expect(vibrate).toHaveBeenCalledOnce();
+  delete (navigator as { vibrate?: unknown }).vibrate;
+});
+
 it('shows strikethrough when done', () => {
   render(<ChallengeItem challenge={challenge} done={true} onToggle={vi.fn()} onEdit={vi.fn()} />);
   expect(screen.getByText('Медитація')).toHaveStyle({ textDecoration: 'line-through' });

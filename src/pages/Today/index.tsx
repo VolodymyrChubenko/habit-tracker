@@ -8,11 +8,14 @@ import { ReminderBanner } from '../../components/ReminderBanner/ReminderBanner';
 import { ChallengeList } from './ChallengeList';
 import { DoneList } from './DoneList';
 import { EditChallengeSheet } from './EditChallengeSheet';
-import type { Challenge } from '../../types';
+import { ChallengeDetailsSheet } from './ChallengeDetailsSheet';
+import type { Challenge, ChallengeId } from '../../types';
 import styles from './Today.module.scss';
 
 export default function TodayPage() {
+  const [detailsId, setDetailsId] = useState<ChallengeId | null>(null);
   const [editingChallenge, setEditingChallenge] = useState<Challenge | null>(null);
+  const openDetails = (c: Challenge) => setDetailsId(c.id);
   const { todoChallenges, doneChallenges, total } = useTodayProgress();
   const openAddSheet = useUIStore(s => s.openAddSheet);
   const pendingIds = useRemindersStore(s => s.pendingIds);
@@ -65,12 +68,23 @@ export default function TodayPage() {
             <ChallengeList
               challenges={todoChallenges}
               remindingIds={pendingIds}
-              onEdit={setEditingChallenge}
+              onEdit={openDetails}
             />
           </div>
 
-          <DoneList challenges={doneChallenges} onEdit={setEditingChallenge} />
+          <DoneList challenges={doneChallenges} onEdit={openDetails} />
         </>
+      )}
+
+      {detailsId && (
+        <ChallengeDetailsSheet
+          challengeId={detailsId}
+          onClose={() => setDetailsId(null)}
+          onEdit={c => {
+            setDetailsId(null);
+            setEditingChallenge(c);
+          }}
+        />
       )}
 
       {editingChallenge && (
