@@ -38,6 +38,13 @@ export const ChallengeItem = ({
     e.stopPropagation();
     if (firing.current) return;
     firing.current = true;
+    if (!done) {
+      try {
+        navigator.vibrate?.(10); // Android; iOS PWA вібрацію не підтримує
+      } catch {
+        /* noop */
+      }
+    }
     if (prefersReducedMotion()) {
       onToggle();
       return;
@@ -76,12 +83,14 @@ export const ChallengeItem = ({
         </span>
       )}
       <div className={styles.dot} style={{ background: challenge.color }} />
-      <span
+      {/* без власного onClick: клік/Enter спливає до картки → onEdit */}
+      <button
+        type="button"
         className={styles.name}
         style={done ? { textDecoration: 'line-through' } : undefined}
       >
         {challenge.name}
-      </span>
+      </button>
       {reminding && (
         <span className={styles.bell} role="img" aria-label="нагадування">
           🔔

@@ -13,6 +13,12 @@ export interface AchievementEntry {
   medal: 1 | 2 | 3 | null;
 }
 
+export const MEDAL_LABELS: Record<1 | 2 | 3, string> = {
+  1: '🥇 1-ше місце',
+  2: '🥈 2-ге місце',
+  3: '🥉 3-тє місце',
+};
+
 const byRank = (a: AchievementEntry, b: AchievementEntry): number =>
   b.currentStreak - a.currentStreak ||
   b.longestStreak - a.longestStreak ||

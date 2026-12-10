@@ -12,7 +12,7 @@ const MAX_DAYS = 4000;
  * Дні тижня діють лише при увімкненому нагадуванні;
  * відсутній/порожній/повний activeDays = всі дні активні.
  */
-const isActiveDay = (challenge: Challenge, dateStr: DateString): boolean => {
+export const isActiveDay = (challenge: Challenge, dateStr: DateString): boolean => {
   if (!challenge.reminderEnabled) return true;
   const days = challenge.activeDays;
   if (!days || days.length === 0 || days.length === 7) return true;

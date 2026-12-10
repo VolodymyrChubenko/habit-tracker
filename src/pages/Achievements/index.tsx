@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useAchievements, type AchievementEntry } from '../../hooks/useAchievements';
 import { dayWord } from '../../utils/pluralize';
 import type { ChallengeId } from '../../types';
-import { FlameIcon } from './FlameIcon';
+import { FlameIcon } from '../../components/FlameIcon/FlameIcon';
 import { AchievementSheet } from './AchievementSheet';
 import styles from './Achievements.module.scss';
 
